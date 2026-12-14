@@ -7,6 +7,7 @@ export const metadata = {
 export const sections = [
   { title: 'Tools and Extensions', id: 'tools-and-extensions' },
   { title: 'Tool Marketplace', id: 'tool-marketplace' },
+  { title: 'Installing a Specific Version', id: 'installing-a-specific-version' },
   { title: 'Rating Tools', id: 'rating-tools' },
   { title: 'Reporting a Concern', id: 'reporting-a-concern' },
   {
@@ -68,6 +69,37 @@ This page covers tool catalog entries. Connection-provider extensions are browse
     <>Set Up a Private Marketplace</>
   </Button>
 </div>
+
+## Installing a Specific Version {{ anchor: true }}
+
+The tool detail page includes a **Version** picker before a tool is installed. Use it when you need a release other than the current marketplace version, such as a known-good version or a rollback target.
+
+1. Open the tool in **Tools Marketplace** and select a tool that is not currently installed.
+2. Choose a release from the **Version** picker.
+3. Select **Other version…** to enter a semantic version manually, such as `1.2.3`.
+4. Select **Install**. The button label confirms the selected version.
+
+[![Selecting a specific tool version](images/screenshots/toolsinstallation-specific-version.png)](images/screenshots/toolsinstallation-specific-version.png)
+
+If you choose a release older than the latest version, ToolBox shows a warning before installing. Older releases may contain security vulnerabilities, bugs, or compatibility issues that have been fixed in a newer release. If you are switching back because a newer release has a bug, use the issues link in the warning to report it.
+
+[![Older version warning](images/screenshots/toolsinstallation-specific-version-warning.png)](images/screenshots/toolsinstallation-specific-version-warning.png)
+
+<Note type="important">
+  Version selection applies to the initial marketplace install. The normal
+  **Update** action installs the current marketplace release. To move an
+  installed tool to another version, uninstall it first and then reinstall the
+  required version from the marketplace.
+</Note>
+
+<Note type="information">
+  The built-in marketplace lists releases retained in its release history. It
+  currently keeps the current release plus up to nine previous releases. Historical
+  versions are not backfilled, so older releases only appear as they are published
+  and retained going forward. Private marketplaces control their own history by
+  repeating the tool entry; see
+  [Private Marketplace](/tool-installation/private-marketplace#offer-older-versions).
+</Note>
 
 ## Rating Tools {{ anchor: true }}
 

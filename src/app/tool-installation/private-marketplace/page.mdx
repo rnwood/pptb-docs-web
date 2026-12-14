@@ -8,6 +8,7 @@ export const sections = [
   { title: 'How It Works', id: 'how-it-works' },
   { title: 'Prerequisites', id: 'prerequisites' },
   { title: 'Create the Registry', id: 'create-the-registry' },
+  { title: 'Offer Older Versions', id: 'offer-older-versions' },
   { title: 'Package and Host Tools', id: 'package-and-host-tools' },
   { title: 'Enable the Marketplace', id: 'enable-the-marketplace' },
   { title: 'Azure Blob Storage', id: 'azure-blob-storage' },
@@ -98,6 +99,50 @@ Each entry should provide:
     label.
   </Property>
 </Properties>
+
+## Offer Older Versions {{ anchor: true }}
+
+The marketplace shows a **Version** picker before a tool is installed. For public tools, older releases are discovered from npm package history. A private registry can offer older releases using the existing entry shape: repeat the same `id` with a different `version` and `downloadUrl` for each release.
+
+```json
+{
+  "tools": [
+    {
+      "id": "contoso-environment-reviewer",
+      "name": "Environment Reviewer",
+      "description": "Reviews environment configuration against Contoso standards.",
+      "authors": ["Contoso Platform Team"],
+      "version": "2.0.0",
+      "downloadUrl": "https://marketplace.contoso.com/packages/contoso-environment-reviewer-2.0.0.tar.gz",
+      "status": "active"
+    },
+    {
+      "id": "contoso-environment-reviewer",
+      "name": "Environment Reviewer",
+      "description": "Reviews environment configuration against Contoso standards.",
+      "authors": ["Contoso Platform Team"],
+      "version": "1.1.0",
+      "downloadUrl": "https://marketplace.contoso.com/packages/contoso-environment-reviewer-1.1.0.tar.gz",
+      "publishedAt": "2026-03-12T00:00:00Z",
+      "status": "active"
+    },
+    {
+      "id": "contoso-environment-reviewer",
+      "name": "Environment Reviewer",
+      "description": "Reviews environment configuration against Contoso standards.",
+      "authors": ["Contoso Platform Team"],
+      "version": "1.0.0",
+      "downloadUrl": "https://marketplace.contoso.com/packages/contoso-environment-reviewer-1.0.0.tar.gz",
+      "size": 48213,
+      "status": "active"
+    }
+  ]
+}
+```
+
+The newest semantic version is shown as the current marketplace release. The other entries with the same `id` remain selectable during installation. No additional registry fields are required.
+
+When a user selects a release older than the current marketplace version, ToolBox warns that older releases may have security vulnerabilities or bugs fixed in the latest version, and links to the tool's issue tracker so the user can report a bug that caused the downgrade.
 
 ## Package and Host Tools {{ anchor: true }}
 
